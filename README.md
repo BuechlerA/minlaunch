@@ -39,9 +39,15 @@ minlaunch/rocknix/install.sh rocknix
 cd rocknix && make SM8250
 ```
 
-`rocknix/install.sh <rocknix checkout>` copies minlaunch into `projects/ROCKNIX/packages/ui/minlaunch` and applies
-the three small ROCKNIX changes in `rocknix/patches/`. Add `--arm64-host` when building on an arm64 machine
-(for example a Linux VM on Apple Silicon). The finished image is in `rocknix/target/`.
+`rocknix/install.sh <rocknix checkout>` adds the package recipe `projects/ROCKNIX/packages/ui/minlaunch/package.mk`
+and applies the three small ROCKNIX changes in `rocknix/patches/`. Like other ROCKNIX packages, the recipe downloads
+a pinned commit of this repository from GitHub and checks it against `PKG_SHA256`. The finished image is in `rocknix/target/`.
+
+- `--local` builds your checkout's files instead of the pinned commit, to try changes before pushing them.
+- `--arm64-host` also applies fixes for building ROCKNIX on an arm64 machine (for example a Linux VM on Apple Silicon).
+
+To move ROCKNIX to a newer minlaunch, set `PKG_VERSION` in `rocknix/package.mk` to the new commit and update
+`PKG_SHA256` (`curl -sL https://github.com/BuechlerA/minlaunch/archive/<commit>.tar.gz | sha256sum`).
 
 ## Try it on an official ROCKNIX image
 
