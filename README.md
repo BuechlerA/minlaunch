@@ -18,6 +18,11 @@ It is recorded frame by frame from minlaunch itself, with a mock game library. T
 minlaunch installs on a handheld that already runs [ROCKNIX](https://rocknix.org), in seconds, with one file.
 Nothing to build, and no system files change.
 
+[![Quick install: copy one file, start it from Ports, and minlaunch starts. Click for the full video.](docs/quick-install-preview.gif)](docs/minlaunch-quick-install.mp4)
+
+**[Watch the quick install video](docs/minlaunch-quick-install.mp4)** (34 seconds). The computer and handheld screens in it
+are mock drawings; the launcher at the end is the real one.
+
 1. Install ROCKNIX on the handheld the usual way, if it doesn't run it yet (for the Retroid Pocket 5, see
    [Install on the Retroid Pocket 5](#install-on-the-retroid-pocket-5) with the official image).
 2. Download **[Install-minlaunch.sh](https://github.com/BuechlerA/minlaunch/releases/latest/download/Install-minlaunch.sh)**.
@@ -163,7 +168,7 @@ would run, and saves screenshots in `out/screens/`. `minlaunch --script ... --re
 | `test/` | Off-screen tests |
 | `installer/` | The one-file installer for a running ROCKNIX, and its start and uninstall scripts |
 | `rocknix/` | ROCKNIX package recipe, patches and installer |
-| `tools/` | Release and installer builder, official-image patcher, demo video recorder |
+| `tools/` | Release and installer builder, official-image patcher, demo and quick-install video recorders |
 
 ## License
 
