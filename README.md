@@ -4,11 +4,14 @@ A small, fast game launcher for [ROCKNIX](https://rocknix.org) handhelds, made f
 It replaces EmulationStation's interface with one list of your systems and games, and starts every game through ROCKNIX's
 own `runemu.sh`, so every emulator and core keeps working.
 
-![Main list](docs/main-list.png)
+[![minlaunch in motion. Click for the full demo video.](docs/demo-preview.gif)](docs/minlaunch-demo.mp4)
 
-| | |
-|---|---|
-| ![Game list with a resume point](docs/game-list.png) | ![Recently Played](docs/recently-played.png) |
+**[Watch the full demo video](docs/minlaunch-demo.mp4)** (69 seconds, 1080p at 60 fps, with captions).
+It is recorded frame by frame from minlaunch itself, with a mock game library. The game screens in it are placeholders.
+
+| Main list | Game list | Recently Played |
+|---|---|---|
+| ![Main list](docs/main-list.png) | ![Game list with a resume point](docs/game-list.png) | ![Recently Played](docs/recently-played.png) |
 
 ## What it does
 
