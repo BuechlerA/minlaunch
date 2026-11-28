@@ -21,6 +21,7 @@ for a in "$@"; do
   esac
 done
 [ -f "${RX}/projects/ROCKNIX/devices/SM8250/options" ] || { echo "not a ROCKNIX checkout: ${RX}" >&2; exit 1; }
+[ -f "${HERE}/rocknix/package.mk" ] || { echo "missing ${HERE}/rocknix/package.mk" >&2; exit 1; }
 PKG="${RX}/projects/ROCKNIX/packages/ui/minlaunch"
 
 # Start from an empty package folder, keeping nothing from an earlier install.
