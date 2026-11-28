@@ -25,6 +25,7 @@
 #include <time.h>
 #include <unistd.h>
 
+#define MINLAUNCH_VERSION "0.2.0"
 #define MAX_SYSTEMS 256
 #define MAX_EXTS 64
 #define MAX_DEPTH 16
@@ -613,9 +614,17 @@ static void build_command(const System *s, const char *rom, char *out, size_t n)
     {"%ROM_RAW%", rom}, {"%ROM%", qrom}, {"%BASENAME%", qbase}, {"%SYSTEM%", s->name},
     {"%CORE%", core}, {"%EMULATOR%", emu}, {"%CONTROLLERSCONFIG%", ""}, {"%HOME%", "/storage"},
   };
+  /* Without ROCKNIX's runemu.sh change in the system image, a patched copy can stand in for it. */
+  const char *runemu = getenv("MINLAUNCH_RUNEMU"), *stock = "/usr/bin/runemu.sh";
   size_t w = 0;
   for (const char *p = s->command; *p && w < n - 1;) {
     int hit = 0;
+    if (runemu && *runemu && !strncmp(p, stock, strlen(stock))) {
+      w += (size_t)snprintf(out + w, n - w, "%s", runemu);
+      if (w >= n) w = n - 1;
+      p += strlen(stock);
+      continue;
+    }
     if (*p == '%') {
       for (size_t i = 0; i < sizeof subs / sizeof subs[0]; i++) {
         size_t l = strlen(subs[i].tok);
@@ -2029,7 +2038,7 @@ static void save_shot(const char *path) {
 
 static void usage(void) {
   fprintf(stderr,
-          "usage: minlaunch [--dry-run] [--size WxH --script steps [--record FILE [--fps N]]]\n"
+          "usage: minlaunch [--version] [--dry-run] [--size WxH --script steps [--record FILE [--fps N]]]\n"
           "  --script takes comma-separated steps: up,down,left,right,a,b,x,y,l1,r1,shot:FILE.bmp\n"
           "  and renders off-screen (for testing without a display).\n"
           "  --record writes raw BGRA frames to FILE from the step 'rec' on; 'wait:MS' lets time pass,\n"
@@ -2053,7 +2062,8 @@ int main(int argc, char **argv) {
   const char *script = NULL, *record = NULL;
   int sw = 1920, sh = 1080;
   for (int i = 1; i < argc; i++) {
-    if (!strcmp(argv[i], "--dry-run")) cfg.dry_run = 1;
+    if (!strcmp(argv[i], "--version")) { puts("minlaunch " MINLAUNCH_VERSION); return 0; }
+    else if (!strcmp(argv[i], "--dry-run")) cfg.dry_run = 1;
     else if (!strcmp(argv[i], "--script") && i + 1 < argc) script = argv[++i];
     else if (!strcmp(argv[i], "--size") && i + 1 < argc) sscanf(argv[++i], "%dx%d", &sw, &sh);
     else if (!strcmp(argv[i], "--record") && i + 1 < argc) record = argv[++i];

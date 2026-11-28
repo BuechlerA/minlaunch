@@ -166,5 +166,10 @@ r=$("${BIN}" --script "up,a,shot:${OUT}/10-tools-shortcuts.bmp,down,a" 2>&1)
 check "built-in shortcut runs from Tools" "${r}" "LAUNCH /usr/bin/runemu.sh '${T}/music/Start Music Player.sh' -Pmusic"
 nocheck "built-in shortcut is not a recent game" "$(cat "${T}/home/recent.txt")" "Start Music Player"
 
+# 11. Installed without the image patch: launches go through minlaunch's own copy of runemu.sh.
+r=$(MINLAUNCH_RUNEMU=/storage/.config/minlaunch/run/runemu.sh "${BIN}" --script "down,a,a" 2>&1)
+check "runemu copy replaces the stock path" "${r}" "LAUNCH /storage/.config/minlaunch/run/runemu.sh '${ROMS}/gb/"
+check "version" "$("${BIN}" --version)" "minlaunch 0."
+
 echo "screens: $(ls "${OUT}"/*.bmp | wc -l)"
 exit ${fail}
