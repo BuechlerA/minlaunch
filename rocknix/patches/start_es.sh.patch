@@ -1,0 +1,14 @@
+diff --git a/projects/ROCKNIX/packages/ui/emulationstation/sources/start_es.sh b/projects/ROCKNIX/packages/ui/emulationstation/sources/start_es.sh
+index 864e9d32d2..7c964913c0 100755
+--- a/projects/ROCKNIX/packages/ui/emulationstation/sources/start_es.sh
++++ b/projects/ROCKNIX/packages/ui/emulationstation/sources/start_es.sh
+@@ -11,4 +11,9 @@ prerotate_env "${WLR_CON_TRANSFORM}" "${ES_MODE%%x*}"
+ 
+ scanout_reset_stale
+ 
++### minlaunch replaces the EmulationStation UI unless ui.frontend says otherwise
++if [ -x /usr/bin/minlaunch ] && [ "$(get_setting ui.frontend)" != "emulationstation" ]; then
++  exec /usr/bin/start_minlaunch.sh
++fi
++
+ emulationstation --log-path /var/log --no-splash

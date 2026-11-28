@@ -1,0 +1,58 @@
+diff --git a/config/optimize b/config/optimize
+index bcb4095f85..677de43859 100644
+--- a/config/optimize
++++ b/config/optimize
+@@ -9,7 +9,11 @@ TARGET_LIBDIR="$SYSROOT_PREFIX/lib $SYSROOT_PREFIX/usr/lib"
+ TARGET_INCDIR="$SYSROOT_PREFIX/include $SYSROOT_PREFIX/usr/include"
+ 
+ HOST_CPPFLAGS=""
+-HOST_CFLAGS="-march=x86-64 -mtune=generic -O2 -DNDEBUG -Wall -pipe -I$TOOLCHAIN/include"
++case "$(uname -m)" in
++  aarch64) HOST_MARCH="-march=armv8-a" ;;
++  *) HOST_MARCH="-march=x86-64" ;;
++esac
++HOST_CFLAGS="${HOST_MARCH} -mtune=generic -O2 -DNDEBUG -Wall -pipe -I$TOOLCHAIN/include"
+ HOST_CXXFLAGS="$HOST_CFLAGS"
+ HOST_LDFLAGS="-Wl,-rpath,$TOOLCHAIN/lib -L$TOOLCHAIN/lib"
+ HOST_INCDIR="$TOOLCHAIN/include /usr/include"
+diff --git a/projects/ROCKNIX/packages/compat/fex-emu/patches/0004-nix-clang-use-wrapper-binaries.patch b/projects/ROCKNIX/packages/compat/fex-emu/patches/0004-nix-clang-use-wrapper-binaries.patch
+index bf32bb0937..6dfa9ecb6a 100644
+--- a/projects/ROCKNIX/packages/compat/fex-emu/patches/0004-nix-clang-use-wrapper-binaries.patch
++++ b/projects/ROCKNIX/packages/compat/fex-emu/patches/0004-nix-clang-use-wrapper-binaries.patch
+@@ -7,8 +7,8 @@ diff --git a/Data/nix/LibraryForwarding/shell.nix b/Data/nix/LibraryForwarding/s
+      set(CMAKE_CXX_COMPILER clang++)
+ -    set(CMAKE_C_COMPILER ${pkgsCross64.buildPackages.clang}/bin/x86_64-unknown-linux-gnu-clang)
+ -    set(CMAKE_CXX_COMPILER ${pkgsCross64.buildPackages.clang}/bin/x86_64-unknown-linux-gnu-clang++)
+-+    set(CMAKE_C_COMPILER ${pkgsCross64.buildPackages.clang}/bin/clang)
+-+    set(CMAKE_CXX_COMPILER ${pkgsCross64.buildPackages.clang}/bin/clang++)
+++    set(CMAKE_C_COMPILER ${pkgsCross64.buildPackages.clang}/bin/${pkgsCross64.buildPackages.clang.targetPrefix}clang)
+++    set(CMAKE_CXX_COMPILER ${pkgsCross64.buildPackages.clang}/bin/${pkgsCross64.buildPackages.clang.targetPrefix}clang++)
+      set(CLANG_FLAGS "-nodefaultlibs -nostartfiles -lstdc++ -target x86_64-linux-gnu --sysroot=${devRootFS} -iwithsysroot/usr/include")
+      set(CMAKE_C_FLAGS "''${CMAKE_C_FLAGS} ''${CLANG_FLAGS}")
+      set(CMAKE_CXX_FLAGS "''${CMAKE_CXX_FLAGS} ''${CLANG_FLAGS}")
+diff --git a/projects/ROCKNIX/packages/emulators/libretro/dosbox-pure-lr/package.mk b/projects/ROCKNIX/packages/emulators/libretro/dosbox-pure-lr/package.mk
+index 9569047984..bc0fa8c3f2 100644
+--- a/projects/ROCKNIX/packages/emulators/libretro/dosbox-pure-lr/package.mk
++++ b/projects/ROCKNIX/packages/emulators/libretro/dosbox-pure-lr/package.mk
+@@ -10,6 +10,9 @@ PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
+ PKG_DEPENDS_TARGET="toolchain retroarch"
+ PKG_LONGDESC="A port of DOSBox to libretro"
+ 
++# The Makefile treats any host with /Applications as macOS.
++PKG_MAKE_OPTS_TARGET="ISMAC="
++
+ makeinstall_target() {
+   mkdir -p ${INSTALL}/usr/lib/libretro
+     cp -a dosbox_pure_libretro.so ${INSTALL}/usr/lib/libretro
+diff --git a/projects/ROCKNIX/packages/emulators/standalone/supermodel-sa/package.mk b/projects/ROCKNIX/packages/emulators/standalone/supermodel-sa/package.mk
+index 2f974b912d..9dd7a662f2 100644
+--- a/projects/ROCKNIX/packages/emulators/standalone/supermodel-sa/package.mk
++++ b/projects/ROCKNIX/packages/emulators/standalone/supermodel-sa/package.mk
+@@ -16,6 +16,7 @@ post_unpack() {
+   cp ${PKG_BUILD}/Makefiles/Makefile.UNIX ${PKG_BUILD}/Makefile
+   sed -e "s+MUSASHI_CFLAGS =+MUSASHI_CFLAGS = -I${SYSROOT_PREFIX}/usr/include+g" -i ${PKG_BUILD}/Makefiles/Rules.inc
+   sed -i "s|sdl2-config|${SYSROOT_PREFIX}/usr/bin/sdl2-config|g" ${PKG_BUILD}/Makefile
++  mkdir -p ${PKG_BUILD}/obj ${PKG_BUILD}/bin
+ }
+ 
+ makeinstall_target() {

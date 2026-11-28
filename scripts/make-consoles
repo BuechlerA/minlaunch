@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 minlaunch contributors (https://github.com/BuechlerA/minlaunch)
+# Copies the console silhouettes listed in consoles.map out of RetroArch's monochrome
+# icon theme, one white SVG per system: make-consoles <consoles.map> <monochrome svg dir> <out dir>
+import os
+import sys
+import xml.etree.ElementTree as ET
+
+MAP, SRC, OUT = sys.argv[1:4]
+NS = "{http://www.w3.org/2000/svg}"
+SHAPES = ("g", "path", "rect", "circle", "ellipse", "polygon", "polyline", "line")
+GEOMETRY = {"d", "points", "x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "x1", "y1", "x2", "y2",
+            "transform", "fill-rule", "clip-rule", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit"}
+
+
+def paint(v):
+    return "none" if v.strip() == "none" else "#ffffff"
+
+
+def clean(el):
+    tag = el.tag.replace(NS, "")
+    if tag not in SHAPES:
+        return ""
+    attrs = []
+    for k, v in el.attrib.items():
+        k = k.split("}")[-1]
+        if k in GEOMETRY:
+            attrs.append(f'{k}="{" ".join(v.split())}"')
+        elif k in ("fill", "stroke"):
+            attrs.append(f'{k}="{paint(v)}"')
+        elif k == "style":
+            for part in v.split(";"):
+                if ":" in part:
+                    a, b = (p.strip() for p in part.split(":", 1))
+                    if a in ("fill", "stroke"):
+                        attrs.append(f'{a}="{paint(b)}"')
+                    elif a in GEOMETRY:
+                        attrs.append(f'{a}="{b}"')
+    inner = "".join(clean(c) for c in el)
+    a = (" " + " ".join(attrs)) if attrs else ""
+    return f"<{tag}{a}>{inner}</{tag}>" if inner else f"<{tag}{a}/>"
+
+
+os.makedirs(OUT, exist_ok=True)
+missing = 0
+for line in open(MAP, encoding="utf-8"):
+    line = line.split("#", 1)[0].strip()
+    if not line:
+        continue
+    system, icon = (p.strip() for p in line.split("=", 1))
+    src = os.path.join(SRC, icon + ".svg")
+    if not os.path.exists(src):
+        print(f"make-consoles: no icon '{icon}' for {system}", file=sys.stderr)
+        missing += 1
+        continue
+    root = ET.parse(src).getroot()
+    vb = root.get("viewBox") or f'0 0 {root.get("width", "64").rstrip("px")} {root.get("height", "64").rstrip("px")}'
+    body = "".join(clean(c) for c in root)
+    with open(os.path.join(OUT, system + ".svg"), "w", encoding="utf-8") as f:
+        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="{vb}" fill="#ffffff">{body}</svg>\n')
+with open(os.path.join(OUT, "ATTRIBUTION.txt"), "w", encoding="utf-8") as f:
+    f.write("Console silhouettes from RetroArch's \"monochrome\" XMB icon theme,\n"
+            "by the libretro / RetroArch assets contributors: https://github.com/libretro/retroarch-assets\n"
+            "Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\n"
+            "Changes: copied from src/xmb/monochrome, renamed after ROCKNIX system names (see consoles.map),\n"
+            "editor metadata removed, all fills set to white, drawing size set to 1024 x 1024.\n")
+sys.exit(1 if missing else 0)

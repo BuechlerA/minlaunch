@@ -1,0 +1,14 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 minlaunch contributors (https://github.com/BuechlerA/minlaunch)
+
+. /etc/profile
+
+case "$1" in
+  emulationstation|minlaunch) set_setting ui.frontend "$1" ;;
+  *) echo "usage: $(basename "$0") emulationstation|minlaunch" >&2; exit 1 ;;
+esac
+
+### The last service in UI_SERVICE is the frontend itself (essway, emustation, ...).
+for svc in ${UI_SERVICE}; do FRONTEND_SERVICE="${svc}"; done
+systemctl --no-block restart "${FRONTEND_SERVICE:-essway.service}"

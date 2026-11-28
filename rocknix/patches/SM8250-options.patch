@@ -1,0 +1,13 @@
+diff --git a/projects/ROCKNIX/devices/SM8250/options b/projects/ROCKNIX/devices/SM8250/options
+index 0b35255aff..7036430161 100644
+--- a/projects/ROCKNIX/devices/SM8250/options
++++ b/projects/ROCKNIX/devices/SM8250/options
+@@ -63,7 +63,7 @@
+     FIRMWARE="extra-firmware"
+ 
+   # Additional packages to install
+-    ADDITIONAL_PACKAGES="gamepadcalibration inputplumber openabl"
++    ADDITIONAL_PACKAGES="gamepadcalibration inputplumber openabl minlaunch"
+ 
+   # Debug tty path
+     DEBUG_TTY="/dev/ttyMSM0"

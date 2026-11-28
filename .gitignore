@@ -1,0 +1,5 @@
+src/minlaunch
+out/
+__pycache__/
+*.img
+*.img.gz
