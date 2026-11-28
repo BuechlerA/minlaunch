@@ -2,8 +2,8 @@
 # Copyright (C) 2026 minlaunch contributors (https://github.com/BuechlerA/minlaunch)
 
 PKG_NAME="minlaunch"
-PKG_VERSION="52fee572149a5a0e5ad9a20b56464c604d45cce7"
-PKG_SHA256="f1fc02f8ffab473774f1cfaf545ed2a6403f5cda9e4c8cdf80104e6edc9456fe"
+PKG_VERSION="7175803307ae0741711ad72c28c927bdcbca77da"
+PKG_SHA256="e00b51fc77f842d8b34ddf774a985c2be7c5c83003aca41c4969d95504d39d32"
 PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/BuechlerA/minlaunch"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
