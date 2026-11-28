@@ -16,6 +16,10 @@ and its changes to ROCKNIX files can be offered back upstream.
 | `fonts/Rubik-Medium.ttf`, `Rubik-Bold.ttf`, `Rubik-Black.ttf` | The Rubik Project Authors ([googlefonts/rubik](https://github.com/googlefonts/rubik)) | SIL Open Font License 1.1, in [fonts/OFL.txt](fonts/OFL.txt) | Static weights made from the variable font. Rubik has no Reserved Font Name. See [fonts/README.md](fonts/README.md). |
 | `rocknix/patches/*.patch` | Changes to files of [ROCKNIX](https://github.com/ROCKNIX/distribution), Copyright ROCKNIX | GPL-2.0-or-later, the license of the files they change | Two small hooks (`start_es.sh`, `runemu.sh`), the SM8250 package list, and optional fixes for building ROCKNIX on an arm64 machine. |
 
+The one-file installer (`Install-minlaunch.sh` in the releases) carries the same built files as the release archive,
+with the same license files. On the device, it makes copies of ROCKNIX's `start_es.sh` and `runemu.sh` with minlaunch's
+two changes, from the user's own ROCKNIX; those copies stay under ROCKNIX's GPL-2.0-or-later.
+
 ## Third-party material used at build time (not in this repository)
 
 | What | Author | License | How it is used |

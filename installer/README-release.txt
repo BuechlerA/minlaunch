@@ -3,7 +3,7 @@ minlaunch @VERSION@ for ROCKNIX (aarch64, built for the SM8250 / Retroid Pocket 
 This archive holds the files the minlaunch package installs into a ROCKNIX system image,
 laid out from the root of that image (usr/...). It is for building images.
 
-To put minlaunch on a handheld that already runs ROCKNIX, use "Install minlaunch.sh" from the
+To put minlaunch on a handheld that already runs ROCKNIX, use Install-minlaunch.sh from the
 same release instead: https://github.com/BuechlerA/minlaunch#quick-install
 
 Source: https://github.com/BuechlerA/minlaunch/tree/v@VERSION@

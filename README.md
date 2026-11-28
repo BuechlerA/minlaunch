@@ -13,6 +13,45 @@ It is recorded frame by frame from minlaunch itself, with a mock game library. T
 |---|---|---|
 | ![Main list](docs/main-list.png) | ![Game list with a resume point](docs/game-list.png) | ![Recently Played](docs/recently-played.png) |
 
+## Quick install
+
+minlaunch installs on a handheld that already runs [ROCKNIX](https://rocknix.org), in seconds, with one file.
+Nothing to build, and no system files change.
+
+1. Install ROCKNIX on the handheld the usual way, if it doesn't run it yet (for the Retroid Pocket 5, see
+   [Install on the Retroid Pocket 5](#install-on-the-retroid-pocket-5) with the official image).
+2. Download **[Install-minlaunch.sh](https://github.com/BuechlerA/minlaunch/releases/latest/download/Install-minlaunch.sh)**.
+3. Connect the handheld to Wi-Fi. Then copy the file to its `games-roms` share, into the `ports` folder:
+   - Mac: Finder → **Go → Connect to Server** → `smb://<the handheld's IP address>`
+   - Windows: File Explorer → `\\<the handheld's IP address>`
+   The IP address is in EmulationStation's network settings.
+4. On the handheld, restart it (or update the game lists in EmulationStation's menu), open **Ports** and start
+   **Install-minlaunch**. minlaunch starts a moment later.
+
+With SSH instead of steps 3 and 4:
+
+```bash
+ssh root@<the handheld's IP address>
+curl -fsSLo /tmp/install.sh https://github.com/BuechlerA/minlaunch/releases/latest/download/Install-minlaunch.sh && bash /tmp/install.sh
+```
+
+To update, run a newer installer the same way. To go back to EmulationStation for a while, use
+**Tools → Switch to EmulationStation**. To remove minlaunch completely, use **Tools → Uninstall minlaunch**.
+
+<details>
+<summary>What the installer changes</summary>
+
+- It puts minlaunch in `/storage/.config/minlaunch/app` (the storage partition, which ROCKNIX updates don't touch).
+- It adds one setting to start minlaunch instead of EmulationStation:
+  `/storage/.config/system.d/essway.service.d/minlaunch.conf`.
+- It adds **Switch to Minimal UI** and **Uninstall minlaunch** to Tools, and sets `ui.frontend=minlaunch`.
+- At each start, minlaunch makes copies of ROCKNIX's `start_es.sh` and `runemu.sh` with its two small changes, from the
+  files of the ROCKNIX version you run. If a future ROCKNIX changes those files too much, it falls back to EmulationStation.
+- The installer checks its own checksum, refuses to run anywhere but ROCKNIX on aarch64, and logs to
+  `/storage/.config/minlaunch/install.log`.
+
+</details>
+
 ## What it does
 
 - Shows only systems that have games, plus **Recently Played** and **Tools**. Each system has its own color and a faint
@@ -122,8 +161,9 @@ would run, and saves screenshots in `out/screens/`. `minlaunch --script ... --re
 | `config/` | Default emulators, RetroArch menu trim, console art list |
 | `fonts/` | Rubik (OFL) |
 | `test/` | Off-screen tests |
+| `installer/` | The one-file installer for a running ROCKNIX, and its start and uninstall scripts |
 | `rocknix/` | ROCKNIX package recipe, patches and installer |
-| `tools/` | Official-image patcher, demo video recorder |
+| `tools/` | Release and installer builder, official-image patcher, demo video recorder |
 
 ## License
 

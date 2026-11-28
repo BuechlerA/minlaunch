@@ -7,7 +7,7 @@
 # so ROCKNIX updates keep working, and Tools > Uninstall minlaunch takes it all back out.
 #
 # Run it from EmulationStation: copy this file into roms/ports, then start it from Ports.
-# Or over SSH:  bash "Install minlaunch.sh"     (add --no-restart to stay in the current frontend)
+# Or over SSH:  bash Install-minlaunch.sh     (add --no-restart to stay in the current frontend)
 #
 # minlaunch is GPL-2.0-or-later; the files below are its build for ROCKNIX, with their licenses.
 # Source: https://github.com/BuechlerA/minlaunch

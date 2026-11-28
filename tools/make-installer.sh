@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 minlaunch contributors (https://github.com/BuechlerA/minlaunch)
-# Makes the one-file installer "Install minlaunch.sh" from a release archive
+# Makes the one-file installer Install-minlaunch.sh from a release archive
 # (minlaunch-<version>-rocknix-aarch64.tar.gz, the files the ROCKNIX package installs).
 #   tools/make-installer.sh <release .tar.gz> <output file>
 set -euo pipefail

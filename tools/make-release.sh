@@ -24,6 +24,6 @@ cp "${DEJAVU}/LICENSE" "${W}/${N}/usr/share/minlaunch/DejaVu-LICENSE.txt"
 cp "${HERE}/LICENSE" "${HERE}/NOTICE.md" "${W}/${N}/"
 sed "s/@VERSION@/${VERSION}/g" "${HERE}/installer/README-release.txt" >"${W}/${N}/README.txt"
 (cd "${W}" && tar --owner=0 --group=0 --numeric-owner --sort=name -czf "${OUT}/${N}.tar.gz" "${N}")
-"${HERE}/tools/make-installer.sh" "${OUT}/${N}.tar.gz" "${OUT}/Install minlaunch.sh"
-(cd "${OUT}" && sha256sum "${N}.tar.gz" "Install minlaunch.sh" >"SHA256SUMS")
+"${HERE}/tools/make-installer.sh" "${OUT}/${N}.tar.gz" "${OUT}/Install-minlaunch.sh"
+(cd "${OUT}" && sha256sum "${N}.tar.gz" "Install-minlaunch.sh" >"SHA256SUMS")
 ls -la "${OUT}"
